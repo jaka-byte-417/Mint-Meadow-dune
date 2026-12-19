@@ -2,14 +2,19 @@
 set -euo pipefail
 
 usage() {
-  printf 'Usage: bash tool.sh [PATH_VALUE]\nAudit PATH entries without running external commands.\n'
+  printf 'Usage: bash tool.sh [--] [PATH_VALUE]\nAudit PATH entries without running external commands.\n'
 }
 
+literal=0
+if [[ ${1-} == -- ]]; then
+  literal=1
+  shift
+fi
 if (( $# > 1 )); then
   usage >&2
   exit 2
 fi
-if [[ ${1-} == --help || ${1-} == -h ]]; then
+if (( ! literal )) && [[ ${1-} == --help || ${1-} == -h ]]; then
   usage
   exit 0
 fi

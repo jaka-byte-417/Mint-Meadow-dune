@@ -11,6 +11,15 @@ Mint Meadow dune: a small Bash PATH audit tool.
     bash tool.sh
     bash tool.sh '/usr/bin:/bin:./scripts:'
     bash tool.sh --help
+    bash tool.sh -- '--help'
+
+Use `--` to audit a literal value that matches a help flag. With no value after `--`, the environment PATH is audited.
+
+## Test
+
+    bash tests/test_tool.sh
+
+Tests use Bash builtins only and create no temporary files.
 
 ## Notes
 
